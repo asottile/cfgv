@@ -374,7 +374,11 @@ check_text = check_type(str, typename='text')
 def check_one_of(possible):
     def check_one_of_fn(v):
         if v not in possible:
-            possible_s = ', '.join(str(x) for x in sorted(possible))
+            try:
+                sorted_possible = sorted(possible)
+            except TypeError:
+                sorted_possible = sorted(possible, key=str)
+            possible_s = ', '.join(str(x) for x in sorted_possible)
             raise ValidationError(
                 f'Expected one of {possible_s} but got: {v!r}',
             )

@@ -807,3 +807,14 @@ def test_key_value_map_error_in_child_schema():
         'Expected string got int',
     )
     _assert_exception_trace(excinfo.value, expected)
+
+
+def test_check_one_of_heterogeneous_possible_values():
+    check = check_one_of((None, 'a', 'b'))
+    check(None)
+    check('a')
+    with pytest.raises(ValidationError) as excinfo:
+        check('c')
+    assert excinfo.value.error_msg == (
+        "Expected one of None, a, b but got: 'c'"
+    )
