@@ -4,7 +4,6 @@ import collections
 import contextlib
 import os.path
 import re
-import sys
 
 
 class ValidationError(ValueError):
@@ -41,8 +40,7 @@ def reraise_as(tp):
     try:
         yield
     except ValidationError as e:
-        _, _, tb = sys.exc_info()
-        raise tp(e).with_traceback(tb) from None
+        raise tp(e).with_traceback(e.__traceback__) from None
 
 
 def _dct_noop(self, dct):
